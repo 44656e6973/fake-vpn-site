@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit dependencies
+        run: npm run audit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t shitdealer-lab:ci .
+
+      - name: Smoke test container
+        run: |
+          docker run -d --name web -p 8080:8080 \
+            --read-only \
+            --tmpfs /tmp:mode=1777 \
+            --tmpfs /var/cache/nginx:mode=1777 \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            shitdealer-lab:ci
+
+          for _ in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/healthz; then break; fi
+            sleep 1
+          done
+
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'id="root"'
+          curl -fsSI http://127.0.0.1:8080/ | grep -qi '^content-security-policy:'
+
+          docker rm -f web
