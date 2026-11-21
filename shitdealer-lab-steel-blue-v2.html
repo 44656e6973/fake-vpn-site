@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1720">
+  <meta name="description" content="SHITDEALER LAB — независимая инженерная лаборатория: программное обеспечение, сетевые технологии и цифровая инфраструктура.">
+  <meta property="og:title" content="SHITDEALER LAB — Independent Technology Laboratory">
+  <meta property="og:description" content="Software engineering, network systems and infrastructure experiments.">
+  <meta property="og:type" content="website">
+  <title>SHITDEALER LAB — Engineering the digital frontier</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%23182a38%22%20stroke%3D%22%236f91a8%22%20stroke-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M12%2023V12h11M41%2012h11v11M12%2041v11h11M41%2052h11V41%22%20fill%3D%22none%22%20stroke%3D%22%236f91a8%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M10%2032h11c8%200%208-11%2017-11h15M21%2032c8%200%208%2011%2017%2011h15%22%20fill%3D%22none%22%20stroke%3D%22%23c3d7e3%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m21%2025%207%207-7%207-7-7z%22%20fill%3D%22%23e4edf3%22%2F%3E%3Crect%20x%3D%2249%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%22.8%22%20fill%3D%22%238eafc4%22%2F%3E%3Crect%20x%3D%2249%22%20y%3D%2241%22%20width%3D%225%22%20height%3D%225%22%20rx%3D%22.8%22%20fill%3D%22%238eafc4%22%2F%3E%3C%2Fsvg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0b131b;
+      --bg: #0d1720;
+      --bg-2: #111e29;
+      --surface: #142330;
+      --surface-2: #192b3a;
+      --surface-3: #203647;
+      --steel: #6489a3;
+      --steel-2: #7fa2bb;
+      --steel-bright: #abc6d8;
+      --ice: #e5edf2;
+      --text: #dce6ec;
+      --muted: #9aafbd;
+      --quiet: #718796;
+      --line: rgba(139, 173, 195, .16);
+      --line-strong: rgba(139, 173, 195, .29);
+      --amber: #bd9b6b;
+      --green: #8aa99c;
+      --max: 1190px;
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 7%, rgba(71, 112, 142, .16), transparent 34rem),
+        radial-gradient(ellipse at 3% 52%, rgba(57, 90, 115, .10), transparent 35rem),
+        linear-gradient(180deg, #0d1720 0%, #0b141c 48%, #0d1720 100%);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .18;
+      background-image: linear-gradient(rgba(145, 175, 195, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(145, 175, 195, .045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { color: #08121a; background: #9ebcd0; }
+    .container { width: min(var(--max), calc(100% - 52px)); margin-inline: auto; }
+    .mono, .eyebrow, .serial, .micro, .tag, .status, .spec, .footer-meta { font-family: var(--mono); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: var(--steel-2); font-size: 10px; font-weight: 600; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .85; }
+    .micro { color: var(--quiet); font-size: 9px; line-height: 1.6; letter-spacing: .14em; text-transform: uppercase; }
+    .site-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: rgba(11, 19, 27, .86); backdrop-filter: blur(20px); }
+    .header-inner { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 13px; min-width: 0; text-decoration: none; }
+    .brand-mark { width: 42px; height: 42px; flex: 0 0 auto; filter: drop-shadow(0 0 15px rgba(100, 137, 163, .17)); }
+    .brand-word { display: block; color: var(--ice); font-size: 15px; font-weight: 720; letter-spacing: .095em; white-space: nowrap; }
+    .brand-word span { color: var(--steel-bright); font-weight: 500; }
+    .brand-sub { display: block; margin-top: -3px; color: var(--quiet); font: 8px/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 5px; }
+    .nav a { padding: 10px 11px; border-radius: 7px; color: var(--muted); text-decoration: none; font-size: 12px; transition: color .2s ease, background .2s ease; }
+    .nav a:hover, .nav a[aria-current="location"] { color: var(--ice); background: rgba(100, 137, 163, .12); }
+    .header-contact { display: inline-flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--steel-bright); text-decoration: none; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: background .2s, border-color .2s; }
+    .header-contact:hover { border-color: rgba(171,198,216,.48); background: rgba(100,137,163,.13); }
+    .header-contact svg { width: 13px; height: 13px; }
+    .menu-toggle { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--text); background: var(--surface); cursor: pointer; }
+    .scroll-track { position: absolute; inset: auto 0 -1px; height: 2px; background: transparent; }
+    .scroll-progress { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--steel), var(--steel-bright)); box-shadow: 0 0 12px rgba(127,162,187,.45); }
+
+    .hero { position: relative; overflow: hidden; padding: clamp(74px, 9vw, 120px) 0 58px; border-bottom: 1px solid var(--line); }
+    .hero::after { content: ""; position: absolute; top: -310px; right: -210px; width: 730px; height: 730px; border: 1px solid rgba(127,162,187,.10); border-radius: 50%; box-shadow: 0 0 0 56px rgba(127,162,187,.022), 0 0 0 112px rgba(127,162,187,.016), 0 0 0 168px rgba(127,162,187,.011); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr); align-items: center; gap: clamp(38px, 6vw, 82px); }
+    .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .kicker-divider { width: 3px; height: 3px; border-radius: 50%; background: var(--quiet); }
+    h1 { max-width: 680px; margin: 24px 0 22px; color: var(--ice); font-size: clamp(48px, 6.4vw, 82px); line-height: .99; letter-spacing: -.072em; font-weight: 630; }
+    h1 .accent { color: var(--steel-bright); }
+    .hero-copy { max-width: 580px; margin: 0; color: #a9bac5; font-size: clamp(15px, 1.55vw, 17px); line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 32px; }
+    .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 13px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 12px; font-weight: 640; transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(171,198,216,.52); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+    .button-primary { border-color: transparent; color: #0b1720; background: linear-gradient(135deg, #a7c3d5, #7196b0); box-shadow: 0 7px 24px rgba(73,112,140,.17); }
+    .button-primary:hover { background: linear-gradient(135deg, #bad0de, #86a8bf); }
+    .button-secondary { background: rgba(25,43,58,.55); }
+    .button svg { width: 14px; height: 14px; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 22px 30px; margin-top: 43px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .fact { display: flex; flex-direction: column; gap: 4px; }
+    .fact strong { color: #d3e0e8; font: 11px var(--mono); letter-spacing: .08em; }
+    .fact span { color: var(--quiet); font-size: 10px; }
+
+    .lab-panel { position: relative; min-height: 435px; overflow: hidden; padding: 21px; border: 1px solid rgba(127,162,187,.28); border-radius: 17px; background: linear-gradient(145deg, rgba(27,48,65,.95), rgba(16,31,43,.98) 62%, rgba(17,29,40,.98)); box-shadow: 0 28px 80px rgba(0,0,0,.28), inset 0 1px rgba(222,238,247,.055); }
+    .lab-panel::before { content: ""; position: absolute; inset: 0; opacity: .45; background-image: linear-gradient(rgba(146,181,204,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(146,181,204,.08) 1px, transparent 1px); background-size: 30px 30px; mask-image: linear-gradient(to bottom, black, transparent 83%); pointer-events: none; }
+    .panel-head, .panel-foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .panel-code { color: #a9c0d0; font: 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .panel-index { color: #7896aa; font: 9px var(--mono); letter-spacing: .08em; }
+    .panel-rule { position: relative; z-index: 1; height: 1px; margin: 16px 0 10px; background: linear-gradient(90deg, rgba(137,175,200,.34), transparent); }
+    .topology { position: relative; z-index: 1; display: block; width: 100%; height: 265px; overflow: visible; }
+    .panel-metrics { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 2px; }
+    .panel-metric { padding: 10px 11px; border: 1px solid rgba(139,173,195,.14); border-radius: 7px; background: rgba(7,17,25,.19); }
+    .panel-metric strong { display: block; color: #d1e0e9; font: 11px var(--mono); letter-spacing: .03em; }
+    .panel-metric span { display: block; margin-top: 3px; color: #7791a3; font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .panel-foot { margin-top: 16px; color: #748d9e; font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .panel-foot .sample { display: inline-flex; align-items: center; gap: 7px; color: #9db7c8; }
+    .panel-foot .sample::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--steel-2); box-shadow: 0 0 10px rgba(127,162,187,.5); }
+
+    .section { padding: clamp(72px, 8vw, 105px) 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    h2 { margin: 12px 0 0; color: var(--ice); font-size: clamp(30px, 4vw, 46px); line-height: 1.12; letter-spacing: -.052em; font-weight: 610; }
+    .section-intro { max-width: 465px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .service-card { position: relative; min-height: 236px; padding: 25px 26px 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, rgba(24,42,56,.82), rgba(17,31,43,.9)); transition: transform .22s, border-color .22s, background .22s; }
+    .service-card::after { content: ""; position: absolute; right: -60px; bottom: -95px; width: 190px; height: 190px; border: 1px solid rgba(127,162,187,.08); border-radius: 50%; box-shadow: 0 0 0 22px rgba(127,162,187,.018), 0 0 0 45px rgba(127,162,187,.012); pointer-events: none; }
+    .service-card:hover { transform: translateY(-3px); border-color: rgba(127,162,187,.36); background: linear-gradient(145deg, rgba(29,52,69,.95), rgba(18,34,47,.96)); }
+    .service-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
+    .service-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(127,162,187,.23); border-radius: 10px; color: var(--steel-bright); background: rgba(100,137,163,.10); }
+    .service-icon svg { width: 21px; height: 21px; }
+    .serial { color: #7591a5; font-size: 9px; letter-spacing: .14em; }
+    h3 { margin: 0 0 9px; color: #e0eaf0; font-size: 17px; font-weight: 610; letter-spacing: -.025em; }
+    .service-card p, .project-card p { position: relative; z-index: 1; max-width: 520px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+    .tag { padding: 5px 8px; border: 1px solid rgba(139,173,195,.16); border-radius: 5px; color: #9fb4c2; background: rgba(8,19,27,.20); font-size: 8px; letter-spacing: .075em; }
+    .field-note { display: flex; align-items: start; gap: 13px; margin-top: 15px; padding: 14px 17px; border: 1px solid rgba(189,155,107,.18); border-radius: 9px; color: #b8ac98; background: rgba(189,155,107,.045); font-size: 11px; line-height: 1.75; }
+    .field-note strong { flex: 0 0 auto; color: var(--amber); font: 9px var(--mono); letter-spacing: .12em; }
+
+    .workflow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: rgba(17,31,43,.65); }
+    .workflow-step { position: relative; min-height: 184px; padding: 23px 21px; border-right: 1px solid var(--line); }
+    .workflow-step:last-child { border-right: 0; }
+    .workflow-step::after { content: ""; position: absolute; top: 35px; right: 0; width: 25px; height: 1px; background: var(--steel); opacity: .7; }
+    .workflow-step:last-child::after { display: none; }
+    .step-no { display: flex; align-items: center; gap: 9px; margin-bottom: 26px; color: var(--steel-2); font: 9px var(--mono); letter-spacing: .12em; }
+    .step-no::after { content: ""; width: 5px; height: 5px; border: 1px solid var(--steel-2); border-radius: 50%; }
+    .workflow-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
+    .project-card { display: flex; min-height: 335px; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, rgba(24,42,56,.9), rgba(15,28,39,.95)); transition: transform .22s, border-color .22s; }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(127,162,187,.36); }
+    .project-visual { position: relative; height: 132px; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, rgba(64,100,127,.18), rgba(12,25,36,.12)); }
+    .project-visual::before { content: ""; position: absolute; inset: 0; opacity: .42; background-image: linear-gradient(rgba(139,173,195,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(139,173,195,.08) 1px, transparent 1px); background-size: 22px 22px; }
+    .project-body { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 22px; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+    .project-code { color: #7893a6; font: 9px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .status { padding: 5px 8px; border: 1px solid rgba(127,162,187,.22); border-radius: 5px; color: #a8c2d3; background: rgba(100,137,163,.08); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .project-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+    .project-title-row h3 { margin-bottom: 8px; font-size: 19px; }
+    .project-id { color: #637d90; font: 9px var(--mono); }
+    .project-card .tags { margin-top: auto; padding-top: 20px; }
+    .idea-window { position: absolute; left: 11%; top: 22px; width: 53%; height: 92px; border: 1px solid rgba(149,184,207,.33); border-radius: 6px; background: rgba(10,24,35,.72); box-shadow: 15px 12px 0 -7px rgba(89,128,155,.13); }
+    .idea-bar { height: 17px; border-bottom: 1px solid rgba(149,184,207,.19); display: flex; align-items: center; gap: 4px; padding: 0 7px; }
+    .idea-bar i { width: 3px; height: 3px; border-radius: 50%; background: #82a5bd; }
+    .idea-lines { padding: 11px 9px; display: grid; gap: 6px; }
+    .idea-lines span { height: 3px; border-radius: 3px; background: rgba(146,177,197,.32); }
+    .idea-lines span:nth-child(1) { width: 75%; }.idea-lines span:nth-child(2) { width: 91%; opacity: .65; }.idea-lines span:nth-child(3) { width: 58%; opacity: .48; }
+    .idea-node { position: absolute; right: 13%; top: 39px; width: 60px; height: 60px; border: 1px solid rgba(138,178,205,.5); border-radius: 50%; box-shadow: 0 0 0 9px rgba(115,157,185,.055), 0 0 25px rgba(100,137,163,.12); }
+    .idea-node::before,.idea-node::after { content: ""; position: absolute; background: rgba(151,187,209,.5); }
+    .idea-node::before { width: 1px; height: 84px; left: 29px; top: -13px; transform: rotate(44deg); }
+    .idea-node::after { width: 84px; height: 1px; left: -13px; top: 29px; transform: rotate(-35deg); }
+    .aether-wave { position: absolute; left: 8%; right: 8%; top: 25px; width: 84%; height: 85px; }
+    .aether-readout { position: absolute; right: 9%; top: 18px; color: #87a7bd; font: 8px var(--mono); letter-spacing: .1em; }
+
+    .stack-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 15px; }
+    .stack-copy { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: rgba(18,34,47,.72); }
+    .stack-copy h3 { margin-bottom: 10px; }
+    .stack-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .stack-categories { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .stack-category { padding: 18px; border: 1px solid var(--line); border-radius: 11px; background: rgba(22,40,54,.68); }
+    .stack-category .micro { display: block; margin-bottom: 12px; color: var(--steel-2); }
+    .stack-category .tags { margin-top: 0; }
+
+    .about-grid { display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: clamp(32px, 6vw, 76px); }
+    .lab-seal { position: relative; display: grid; min-height: 310px; place-items: center; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 13px; background: radial-gradient(circle at 50% 48%, rgba(91,132,160,.18), transparent 48%), linear-gradient(145deg, rgba(27,48,65,.78), rgba(14,28,39,.9)); }
+    .lab-seal::before,.lab-seal::after { content: ""; position: absolute; border: 1px solid rgba(127,162,187,.10); border-radius: 50%; }
+    .lab-seal::before { width: 265px; height: 265px; }.lab-seal::after { width: 215px; height: 215px; border-style: dashed; }
+    .seal-svg { position: relative; z-index: 1; width: 190px; height: 190px; filter: drop-shadow(0 0 24px rgba(100,137,163,.18)); }
+    .seal-label { position: absolute; bottom: 19px; left: 20px; right: 20px; display: flex; justify-content: space-between; gap: 10px; color: #7691a4; font: 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .about-copy p { margin: 15px 0 0; color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 24px; }
+    .principle { padding: 12px 13px; border-top: 1px solid rgba(127,162,187,.32); background: rgba(100,137,163,.055); }
+    .principle strong { display: block; color: #c5d5df; font: 9px var(--mono); letter-spacing: .09em; }
+    .principle span { display: block; margin-top: 5px; color: var(--quiet); font-size: 9px; }
+
+    .contact-panel { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; overflow: hidden; padding: clamp(27px,5vw,46px); border: 1px solid rgba(127,162,187,.30); border-radius: 14px; background: radial-gradient(ellipse at 90% 10%, rgba(100,137,163,.2), transparent 43%), linear-gradient(120deg, rgba(24,45,61,.92), rgba(16,30,42,.92)); }
+    .contact-panel::after { content: "SD / LAB"; position: absolute; right: 19%; bottom: -39px; color: rgba(157,188,208,.035); font: 700 105px/1 var(--mono); letter-spacing: -.1em; pointer-events: none; }
+    .contact-panel h2 { position: relative; z-index: 1; }
+    .contact-panel p { position: relative; z-index: 1; max-width: 580px; margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .contact-state { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; padding: 12px 14px; border: 1px solid rgba(127,162,187,.24); border-radius: 7px; color: #a5bfce; background: rgba(8,19,27,.25); font: 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
+    .contact-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px rgba(189,155,107,.35); }
+    .contact-caption { position: relative; z-index: 1; margin-top: 13px; color: var(--quiet); font: 8px var(--mono); letter-spacing: .1em; }
+    .site-footer { padding: 29px 0 25px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-brand { color: #bacbd6; font-size: 10px; font-weight: 650; letter-spacing: .11em; }
+    .footer-brand span { color: var(--steel-2); font-weight: 450; }
+    .footer-meta { color: #647d8e; font-size: 8px; letter-spacing: .11em; }
+    .back-top { color: var(--muted); text-decoration: none; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .back-top:hover { color: var(--steel-bright); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--steel-bright); outline-offset: 4px; }
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (max-width: 980px) {
+      .nav a { padding-inline: 8px; font-size: 11px; }
+      .header-contact { display: none; }
+      .hero-grid { grid-template-columns: minmax(0,1fr) minmax(320px,.9fr); gap: 28px; }
+      h1 { font-size: clamp(46px,6vw,68px); }
+      .workflow-step { padding-inline: 16px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--max), calc(100% - 38px)); }
+      .header-inner { min-height: 70px; }
+      .menu-toggle { display: inline-flex; }
+      .nav { display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0; padding: 10px 19px 16px; border-bottom: 1px solid var(--line); background: rgba(11,19,27,.98); backdrop-filter: blur(18px); flex-direction: column; align-items: stretch; }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 12px 9px; font-size: 13px; }
+      .nav a[aria-current="location"] { background: rgba(100,137,163,.12); }
+      .hero { padding-top: 67px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .lab-panel { min-height: 400px; }
+      .section-head { align-items: start; flex-direction: column; gap: 13px; margin-bottom: 26px; }
+      .workflow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .workflow-step { min-height: 162px; border-bottom: 1px solid var(--line); }
+      .workflow-step:nth-child(2) { border-right: 0; }
+      .workflow-step:nth-child(n+3) { border-bottom: 0; }
+      .workflow-step::after { display: none; }
+      .stack-layout { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: .75fr 1.25fr; gap: 25px; }
+      .lab-seal { min-height: 270px; }
+      .seal-svg { width: 160px; height: 160px; }
+      .principles { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 32px); }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-word { font-size: 13px; }
+      .brand-sub { font-size: 7px; }
+      h1 { font-size: clamp(44px, 13vw, 62px); }
+      .hero-facts { gap: 14px 19px; }
+      .fact strong { font-size: 9px; }
+      .fact span { font-size: 9px; }
+      .lab-panel { min-height: 360px; padding: 16px; }
+      .topology { height: 218px; }
+      .panel-metric { padding: 8px; }
+      .panel-metric strong { font-size: 9px; }
+      .panel-metric span { font-size: 7px; }
+      .service-grid,.projects-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; padding: 22px; }
+      .workflow { grid-template-columns: 1fr; }
+      .workflow-step { min-height: auto; padding: 18px 20px; border-right: 0; border-bottom: 1px solid var(--line) !important; }
+      .workflow-step:last-child { border-bottom: 0 !important; }
+      .step-no { margin-bottom: 13px; }
+      .stack-categories { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .lab-seal { min-height: 260px; max-width: 100%; }
+      .principles { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .principle { padding: 10px 8px; }
+      .principle strong { font-size: 8px; }
+      .principle span { font-size: 8px; }
+      .contact-panel { grid-template-columns: 1fr; gap: 18px; }
+      .contact-state { justify-self: start; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SHITDEALER LAB — на главную">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="11" fill="#182a38" stroke="rgba(139,173,195,.38)"/>
+          <path d="M9 17V9h8M31 9h8v8M9 31v8h8M31 39h8v-8" fill="none" stroke="#6f91a8" stroke-width="1.15" stroke-linecap="square" opacity=".82"/>
+          <path d="M8 24h8.5c5.2 0 5.2-8 11.2-8H39M16.5 24c5.2 0 5.2 8 11.2 8H39" fill="none" stroke="#b8d0df" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16.5 19.8 20.7 24l-4.2 4.2-4.2-4.2z" fill="#dce8ef" stroke="#182a38" stroke-width="1"/>
+          <rect x="36.1" y="13.1" width="4.5" height="4.5" rx=".7" fill="#8eafc4"/><rect x="36.1" y="30.4" width="4.5" height="4.5" rx=".7" fill="#8eafc4"/>
+        </svg>
+        <span><span class="brand-word">SHITDEALER <span>LAB</span></span><span class="brand-sub">Independent technology laboratory</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#services">Направления</a><a href="#projects">Проекты</a><a href="#approach">Процесс</a><a href="#stack">Стек</a><a href="#about">Лаборатория</a>
+      </nav>
+      <a class="header-contact" href="#contact">Связаться <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="scroll-track"><span class="scroll-progress" id="scroll-progress"></span></div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-kicker"><span class="eyebrow">Software engineering</span><span class="kicker-divider"></span><span class="micro">Networks / Systems / Research</span></div>
+          <h1 id="hero-title">Создаём<br>системы.<br><span class="accent">Исследуем</span> границы.</h1>
+          <p class="hero-copy">SHITDEALER LAB — независимая инженерная лаборатория. Разрабатываем программные инструменты, исследуем сетевые технологии и собираем инфраструктуру, которой можно управлять и которую можно понять.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Изучить проекты <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#about">О лаборатории <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-facts" aria-label="Области работы">
+            <div class="fact"><strong>01 / SOFTWARE</strong><span>Приложения и API</span></div>
+            <div class="fact"><strong>02 / NETWORKS</strong><span>Сети и соединения</span></div>
+            <div class="fact"><strong>03 / SYSTEMS</strong><span>Linux и инфраструктура</span></div>
+          </div>
+        </div>
+
+        <aside class="lab-panel" aria-label="Иллюстративная схема архитектуры программной системы">
+          <div class="panel-head"><span class="panel-code">SYSTEMS / ARCHITECTURE</span><span class="panel-index">FIG. 01 — STACK MAP</span></div>
+          <div class="panel-rule"></div>
+          <svg class="topology" viewBox="0 0 520 270" role="img" aria-labelledby="system-map-title system-map-desc">
+            <title id="system-map-title">Модульная архитектура системы</title>
+            <desc id="system-map-desc">Клиентские приложения передают запросы в API и сервисное ядро, которое взаимодействует с данными, фоновыми задачами и мониторингом.</desc>
+            <defs>
+              <linearGradient id="flow-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#668aa4" stop-opacity=".45"/><stop offset=".5" stop-color="#b7d0df"/><stop offset="1" stop-color="#668aa4" stop-opacity=".45"/></linearGradient>
+              <linearGradient id="core-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a465b" stop-opacity=".92"/><stop offset="1" stop-color="#172c3c" stop-opacity=".9"/></linearGradient>
+              <filter id="core-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+            </defs>
+            <!-- drafting grid and measurement marks -->
+            <g stroke="#91b2c8" stroke-opacity=".075" stroke-width="1">
+              <path d="M18 40H502M18 80H502M18 120H502M18 160H502M18 200H502M18 240H502"/>
+              <path d="M58 24V250M98 24V250M138 24V250M178 24V250M218 24V250M258 24V250M298 24V250M338 24V250M378 24V250M418 24V250M458 24V250"/>
+            </g>
+            <g stroke="#8eafc4" stroke-opacity=".32" fill="none">
+              <path d="M18 30h22M18 30v8M502 30h-22M502 30v8"/>
+              <path d="M18 244h22M18 244v-8M502 244h-22M502 244v-8"/>
+            </g>
+            <g fill="#819caf" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1.3">
+              <text x="20" y="18">REQUEST FLOW</text><text x="408" y="18">REV. 02 / 26</text>
+            </g>
+
+            <!-- left: clients and ingress -->
+            <rect x="20" y="58" width="108" height="151" rx="7" fill="#102332" fill-opacity=".72" stroke="#7598b1" stroke-opacity=".42"/>
+            <text x="31" y="76" fill="#b5cbd9" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1.2">01 / INPUT</text>
+            <path d="M31 84h86" stroke="#7598b1" stroke-opacity=".25"/>
+            <g>
+              <rect x="31" y="96" width="86" height="26" rx="4" fill="#29465b" fill-opacity=".62" stroke="#7f9fb5" stroke-opacity=".36"/>
+              <rect x="39" y="104" width="10" height="10" rx="2" fill="none" stroke="#abc5d6" stroke-width="1"/><path d="M42 107h4M42 110h4" stroke="#abc5d6" stroke-width=".8"/>
+              <text x="56" y="112" fill="#d0e0e9" font-family="ui-monospace,monospace" font-size="8">WEB APP</text>
+              <rect x="31" y="132" width="86" height="26" rx="4" fill="#203a4d" fill-opacity=".68" stroke="#7f9fb5" stroke-opacity=".3"/>
+              <rect x="39" y="140" width="10" height="10" rx="2" fill="none" stroke="#abc5d6" stroke-width="1"/><path d="M41 145h6M44 142v6" stroke="#abc5d6" stroke-width=".8"/>
+              <text x="56" y="148" fill="#b7cbd8" font-family="ui-monospace,monospace" font-size="8">CLIENT</text>
+              <rect x="31" y="168" width="86" height="26" rx="4" fill="#203a4d" fill-opacity=".5" stroke="#7f9fb5" stroke-opacity=".25"/>
+              <path d="M40 176h8v10h-8zM42 179h4M42 182h4" fill="none" stroke="#abc5d6" stroke-width=".8"/>
+              <text x="56" y="184" fill="#a9c0cf" font-family="ui-monospace,monospace" font-size="8">API CALL</text>
+            </g>
+
+            <!-- center: application core -->
+            <rect x="174" y="51" width="173" height="166" rx="9" fill="#9bbbd0" fill-opacity=".06" filter="url(#core-glow)"/>
+            <rect x="174" y="51" width="173" height="166" rx="7" fill="url(#core-fill)" stroke="#9bbbd0" stroke-opacity=".67"/>
+            <path d="M185 62h14M185 62v14M336 62h-14M336 62v14M185 206h14M185 206v-14M336 206h-14M336 206v-14" stroke="#bad1df" stroke-opacity=".72" fill="none"/>
+            <text x="190" y="76" fill="#b9cedb" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1.3">02 / APPLICATION CORE</text>
+            <path d="M190 84h141" stroke="#9bbbd0" stroke-opacity=".28"/>
+            <rect x="190" y="96" width="141" height="30" rx="4" fill="#36566d" fill-opacity=".7" stroke="#a9c6d8" stroke-opacity=".55"/>
+            <circle cx="204" cy="111" r="5" fill="none" stroke="#c5d9e5" stroke-width="1"/><path d="M201 111h6M204 108v6" stroke="#c5d9e5" stroke-width=".8"/>
+            <text x="217" y="114" fill="#e0ebf1" font-family="ui-monospace,monospace" font-size="9" letter-spacing=".6">API GATEWAY</text>
+            <rect x="190" y="135" width="66" height="26" rx="4" fill="#203a4d" stroke="#8aa9be" stroke-opacity=".38"/>
+            <text x="199" y="151" fill="#c0d3df" font-family="ui-monospace,monospace" font-size="8">SERVICES</text>
+            <rect x="265" y="135" width="66" height="26" rx="4" fill="#203a4d" stroke="#8aa9be" stroke-opacity=".38"/>
+            <text x="276" y="151" fill="#c0d3df" font-family="ui-monospace,monospace" font-size="8">WORKERS</text>
+            <path d="M223 126v9M298 126v9M223 161v12h75v-12" stroke="#9bbbd0" stroke-opacity=".6" stroke-width="1" fill="none"/>
+            <rect x="190" y="178" width="141" height="22" rx="3" fill="#101f2b" fill-opacity=".7" stroke="#7c9eb5" stroke-opacity=".26"/>
+            <text x="200" y="192" fill="#91aebe" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1">CONTROL / LOGIC</text>
+
+            <!-- right: persistence and observability -->
+            <rect x="393" y="58" width="107" height="151" rx="7" fill="#102332" fill-opacity=".72" stroke="#7598b1" stroke-opacity=".42"/>
+            <text x="404" y="76" fill="#b5cbd9" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1.2">03 / PLATFORM</text>
+            <path d="M404 84h85" stroke="#7598b1" stroke-opacity=".25"/>
+            <g>
+              <rect x="404" y="96" width="85" height="26" rx="4" fill="#29465b" fill-opacity=".62" stroke="#7f9fb5" stroke-opacity=".36"/>
+              <ellipse cx="416" cy="103" rx="5" ry="2.5" fill="none" stroke="#c2d6e2" stroke-width=".9"/><path d="M411 103v9c0 3 10 3 10 0v-9M411 108c0 3 10 3 10 0" fill="none" stroke="#c2d6e2" stroke-width=".9"/>
+              <text x="427" y="112" fill="#d0e0e9" font-family="ui-monospace,monospace" font-size="8">DATA</text>
+              <rect x="404" y="132" width="85" height="26" rx="4" fill="#203a4d" fill-opacity=".68" stroke="#7f9fb5" stroke-opacity=".3"/>
+              <path d="M412 141h8v8h-8zM414 143h4M414 146h4" fill="none" stroke="#abc5d6" stroke-width=".8"/><text x="427" y="148" fill="#b7cbd8" font-family="ui-monospace,monospace" font-size="8">CACHE</text>
+              <rect x="404" y="168" width="85" height="26" rx="4" fill="#203a4d" fill-opacity=".5" stroke="#7f9fb5" stroke-opacity=".25"/>
+              <path d="M412 187v-8l3-3 3 5 3-3" fill="none" stroke="#abc5d6" stroke-width=".9"/><text x="427" y="184" fill="#a9c0cf" font-family="ui-monospace,monospace" font-size="8">METRICS</text>
+            </g>
+
+            <!-- routed connections -->
+            <g fill="none" stroke="url(#flow-line)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M128 109h22q9 0 9 9v7q0 9 9 9h6"/><path d="M128 145h46"/><path d="M128 181h22q9 0 9-9v-7q0-9 9-9h6"/>
+              <path d="M347 111h23q10 0 10 10v5q0 10 10 10h3"/><path d="M347 147h46"/><path d="M347 184h23q10 0 10-10v-5q0-10 10-10h3"/>
+            </g>
+            <g fill="#c3d8e4" stroke="#172c3c" stroke-width="2">
+              <circle cx="166" cy="134" r="3.2"/><circle cx="354" cy="147" r="3.2"/>
+            </g>
+            <g fill="#7998ad" font-family="ui-monospace,monospace" font-size="7.5" letter-spacing="1">
+              <text x="20" y="229">INGRESS</text><text x="220" y="229">PROCESSING</text><text x="418" y="229">STORAGE</text>
+            </g>
+            <path d="M20 237H500" stroke="#86a8bf" stroke-opacity=".22"/>
+            <g stroke="#91b3ca" stroke-opacity=".42" stroke-width="1"><path d="M20 233v8M128 233v8M174 233v8M347 233v8M393 233v8M500 233v8"/></g>
+            <g fill="#8faabd" font-family="ui-monospace,monospace" font-size="7.5">
+              <text x="20" y="258">LAYERED DESIGN</text><text x="211" y="258">OBSERVABLE SYSTEMS</text><text x="424" y="258">MODULAR</text>
+            </g>
+          </svg>
+          <div class="panel-metrics">
+            <div class="panel-metric"><strong>MODULAR</strong><span>Architecture</span></div>
+            <div class="panel-metric"><strong>OBSERVABLE</strong><span>Diagnostics</span></div>
+            <div class="panel-metric"><strong>REPRODUCIBLE</strong><span>Workflow</span></div>
+          </div>
+          <div class="panel-foot"><span>REFERENCE ARCHITECTURE / ILLUSTRATIVE</span><span class="sample">REV. 02 / 2026</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">01 / Capabilities</div><h2 id="services-title">Направления<br>инженерной работы</h2></div>
+          <p class="section-intro">Лаборатория объединяет прикладную разработку и системное мышление: от интерфейса и серверной логики до сетевого окружения, в котором всё работает.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8h18M7 6h.01M10 6h.01M7 13l-2 2 2 2M11 17h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="serial">FIELD / 01</span></div>
+            <h3>Software development</h3><p>Веб-приложения, интерфейсы и API. Проектирование архитектуры, серверная логика, интеграции и работа с данными.</p>
+            <div class="tags"><span class="tag">WEB APPS</span><span class="tag">REST API</span><span class="tag">BACKEND</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/><path d="m10.2 10.2-5-5M14 10l5-5M14 14l5 5M10 14l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="serial">FIELD / 02</span></div>
+            <h3>Network engineering</h3><p>Настройка личной VPN-инфраструктуры, защищённых соединений, маршрутизации и диагностики сетевых сценариев.</p>
+            <div class="tags"><span class="tag">NETWORKING</span><span class="tag">VPN</span><span class="tag">VDS</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="2.8" width="14" height="18.4" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 7h8M8 11h8M8 15h4M8 18h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="serial">FIELD / 03</span></div>
+            <h3>Linux & automation</h3><p>Развёртывание сервисов, контейнеризация, автоматизация обслуживания, резервное копирование и системные сценарии.</p>
+            <div class="tags"><span class="tag">LINUX</span><span class="tag">DOCKER</span><span class="tag">AUTOMATION</span></div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 19V5M3 19h18M6 15l4-5 3 2 5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="serial">FIELD / 04</span></div>
+            <h3>Monitoring & research</h3><p>Сбор метрик, наблюдаемость, анализ соединений и исследовательские инструменты для понимания поведения систем.</p>
+            <div class="tags"><span class="tag">OBSERVABILITY</span><span class="tag">DIAGNOSTICS</span><span class="tag">RESEARCH</span></div>
+          </article>
+        </div>
+        <div class="field-note reveal"><strong>LAB NOTE / 01</strong><span>Каждая задача начинается с определения ограничений и ожидаемого результата. Решения подбираются под конкретный сценарий, а не под заранее выбранный набор технологий.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="eyebrow">02 / Method</div><h2 id="approach-title">От гипотезы<br>к работающей системе</h2></div><p class="section-intro">Инженерный процесс без лишней магии: прозрачные этапы, проверяемые решения и документация, к которой можно вернуться.</p></div>
+        <div class="workflow reveal">
+          <article class="workflow-step"><span class="step-no">STAGE / 01</span><h3>Исследование</h3><p>Формулируем задачу, собираем вводные и определяем технические ограничения.</p></article>
+          <article class="workflow-step"><span class="step-no">STAGE / 02</span><h3>Архитектура</h3><p>Выбираем компоненты, описываем взаимодействия и оцениваем риски.</p></article>
+          <article class="workflow-step"><span class="step-no">STAGE / 03</span><h3>Реализация</h3><p>Создаём прототип, проверяем сценарии и последовательно улучшаем решение.</p></article>
+          <article class="workflow-step"><span class="step-no">STAGE / 04</span><h3>Верификация</h3><p>Тестируем результат, фиксируем настройки и документируем ограничения.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="eyebrow">03 / Selected work</div><h2 id="projects-title">Проекты лаборатории</h2></div><p class="section-intro">Практические разработки и концепты, над которыми ведётся работа. Статусы обозначают текущую стадию, а не готовые коммерческие релизы.</p></div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <div class="idea-window"><div class="idea-bar"><i></i><i></i><i></i></div><div class="idea-lines"><span></span><span></span><span></span></div></div>
+              <div class="idea-node"></div>
+              <span class="aether-readout">IDEA GRAPH / PREVIEW</span>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-code">PROJECT / 001</span><span class="status">В разработке</span></div>
+              <div class="project-title-row"><h3>IdeaBoard</h3><span class="project-id">IB—01</span></div>
+              <p>Веб-платформа для публикации, структурирования и обсуждения идей. Проектируется как отдельное приложение с API и современной клиентской частью.</p>
+              <div class="tags"><span class="tag">DJANGO REST</span><span class="tag">REACT</span><span class="tag">TYPESCRIPT</span><span class="tag">POSTGRESQL</span></div>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <span class="aether-readout">TRAFFIC TRACE / CONCEPT</span>
+              <svg class="aether-wave" viewBox="0 0 480 100" fill="none"><defs><filter id="wave-glow" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M0 52H480" stroke="#6388a2" stroke-opacity=".24" stroke-dasharray="3 6"/><path d="M0 51 C22 51 22 50 38 50 S54 49 61 51 S72 63 82 51 S93 20 104 50 S118 77 129 51 S147 28 158 51 S173 62 185 51 S203 42 214 51 S230 73 241 51 S258 29 270 51 S287 61 300 51 S319 45 331 51 S348 68 360 51 S378 33 390 51 S411 58 425 51 S447 49 480 51" stroke="#91b5ce" stroke-width="2" stroke-linecap="round"/><path d="M0 51 C22 51 22 50 38 50 S54 49 61 51 S72 63 82 51 S93 20 104 50 S118 77 129 51 S147 28 158 51 S173 62 185 51 S203 42 214 51 S230 73 241 51 S258 29 270 51 S287 61 300 51 S319 45 331 51 S348 68 360 51 S378 33 390 51 S411 58 425 51 S447 49 480 51" stroke="#91b5ce" stroke-opacity=".22" stroke-width="7" filter="url(#wave-glow)"/></svg>
+            </div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-code">PROJECT / 002</span><span class="status">Прототипирование</span></div>
+              <div class="project-title-row"><h3>Aether Monitor</h3><span class="project-id">AM—02</span></div>
+              <p>Концепция настольного инструмента для локального наблюдения за сетевым трафиком, сбора показателей и последующего анализа соединений.</p>
+              <div class="tags"><span class="tag">WINDOWS</span><span class="tag">DESKTOP</span><span class="tag">NETWORK ANALYSIS</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="eyebrow">04 / Toolbox</div><h2 id="stack-title">Инструменты и технологии</h2></div><p class="section-intro">Стек отражает направления текущих разработок и практический инструментарий. Выбор конкретной технологии зависит от задачи.</p></div>
+        <div class="stack-layout reveal">
+          <div class="stack-copy"><div class="micro">Engineering principle / 04</div><h3>Инструмент — следствие задачи</h3><p>Предпочтение отдаётся понятным, поддерживаемым решениям с ясными границами ответственности и предсказуемым поведением.</p></div>
+          <div class="stack-categories">
+            <div class="stack-category"><span class="micro">01 / DEVELOPMENT</span><div class="tags"><span class="tag">PYTHON</span><span class="tag">DJANGO REST</span><span class="tag">REACT</span><span class="tag">TYPESCRIPT</span></div></div>
+            <div class="stack-category"><span class="micro">02 / DATA & TASKS</span><div class="tags"><span class="tag">POSTGRESQL</span><span class="tag">REDIS</span><span class="tag">CELERY</span></div></div>
+            <div class="stack-category"><span class="micro">03 / INFRASTRUCTURE</span><div class="tags"><span class="tag">LINUX</span><span class="tag">DOCKER</span><span class="tag">GIT</span></div></div>
+            <div class="stack-category"><span class="micro">04 / SYSTEMS</span><div class="tags"><span class="tag">C / C++</span><span class="tag">NETWORKING</span><span class="tag">SHELL</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="lab-seal reveal" aria-label="Эмблема лаборатории">
+          <svg class="seal-svg" viewBox="0 0 220 220" role="img" aria-label="Эмблема SHITDEALER LAB: единый маршрут, разделяющийся на два системных пути">
+            <defs><linearGradient id="seal-route" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0e0e9"/><stop offset="1" stop-color="#7398b3"/></linearGradient></defs>
+            <path d="M52 80V52h28M140 52h28v28M52 140v28h28M140 168h28v-28" fill="none" stroke="#7196b0" stroke-width="2" stroke-linecap="square" opacity=".65"/>
+            <path d="M35 110h42c26 0 26-40 58-40h50M77 110c26 0 26 40 58 40h50" fill="none" stroke="url(#seal-route)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m77 90 20 20-20 20-20-20z" fill="#dce8ef" stroke="#1b3447" stroke-width="3"/>
+            <rect x="177" y="63" width="13" height="13" rx="2" fill="#91b2c8"/><rect x="177" y="144" width="13" height="13" rx="2" fill="#91b2c8"/>
+            <path d="M35 98v24M198 58v13M198 149v13" stroke="#91b2c8" stroke-width="1.5" opacity=".65"/>
+            <g fill="#8da9bc" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1.5"><text x="92" y="34">ROUTE / A</text><text x="92" y="194">ROUTE / B</text></g>
+          </svg>
+          <div class="seal-label"><span>SD-LAB / 001</span><span>Independent systems</span></div>
+        </div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">05 / About</div><h2 id="about-title">Независимая лаборатория.<br>Инженерный подход.</h2>
+          <p>SHITDEALER LAB — личная площадка для разработки программных решений и изучения цифровых систем. В центре внимания — ясная архитектура, воспроизводимые настройки, измеримость и контроль над собственной инфраструктурой.</p>
+          <p>Здесь пересекаются прикладная разработка, Linux-администрирование, сетевые технологии и исследовательские проекты. Идеи проходят путь от гипотезы до прототипа, а результаты получают техническое описание.</p>
+          <div class="principles"><div class="principle"><strong>BUILD</strong><span>Создавать</span></div><div class="principle"><strong>MEASURE</strong><span>Проверять</span></div><div class="principle"><strong>DOCUMENT</strong><span>Фиксировать</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div><div class="eyebrow">06 / Contact</div><h2 id="contact-title">Есть идея или<br>техническая задача?</h2><p>Опиши цель, исходные условия и ограничения. Это поможет определить масштаб работы и выбрать разумную точку старта.</p><div class="contact-caption">CONTACT CHANNELS · TELEGRAM / EMAIL — ДОБАВИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ</div></div>
+          <div class="contact-state">Contact details pending</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand">SHITDEALER <span>LAB</span> <span>— INDEPENDENT TECHNOLOGY LABORATORY</span></div><div class="footer-meta">SHITDEALER.SITE · EST. 2026</div><a class="back-top" href="#top">Back to top ↑</a></div></footer>
+
+  <script>
+    (() => {
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#main-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        });
+        nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Открыть меню');
+        }));
+      }
+      const progress = document.querySelector('#scroll-progress');
+      const updateProgress = () => {
+        if (!progress) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const links = [...document.querySelectorAll('.nav a')];
+      if ('IntersectionObserver' in window && sections.length && links.length) {
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          links.forEach(link => {
+            if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }), { rootMargin: '-28% 0px -62% 0px' });
+        sections.forEach(section => observer.observe(section));
+      }
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        }), { threshold: .08 });
+        revealItems.forEach(item => revealObserver.observe(item));
+      } else revealItems.forEach(item => item.classList.add('is-visible'));
+      const year = document.querySelector('[data-current-year]');
+      if (year) year.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
