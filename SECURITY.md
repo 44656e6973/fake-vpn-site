@@ -31,8 +31,9 @@ route, reproduction steps, impact, and any suggested fix.
   points reporters at this policy.
 - **Security headers.** `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`,
-  `Cross-Origin-Resource-Policy`, and HSTS are configured for preview and static
-  hosting.
+  `Cross-Origin-Embedder-Policy`, `Cross-Origin-Resource-Policy`,
+  `X-Permitted-Cross-Domain-Policies`, and HSTS are configured for preview and
+  static hosting.
 - **Dependency auditing.** Run `npm run audit` (high and critical findings fail)
   or the full `npm run verify` pipeline.
 - **Hardened container.** The Docker image uses an unprivileged nginx base,
@@ -45,3 +46,6 @@ route, reproduction steps, impact, and any suggested fix.
 must repeat the same headers in their server or reverse-proxy configuration.
 The CSP is also embedded as a `<meta>` tag in the production build, but
 `frame-ancestors` only works as a real HTTP header.
+
+The build copies `SECURITY.md` to `/SECURITY.md`, so the RFC 9116 `Policy` URL
+in `/.well-known/security.txt` resolves on every hosting target.

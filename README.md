@@ -38,7 +38,9 @@ docker compose logs -f web
 docker compose down
 ```
 
-`PORT=9090 docker compose up -d --build` changes the published port.
+`PORT=9090 docker compose up -d --build` changes the published port. The
+container binds to `127.0.0.1` by default (use it behind a reverse proxy); set
+`BIND_ADDR=0.0.0.0` to publish it on all interfaces.
 
 Without Compose:
 

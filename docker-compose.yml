@@ -5,8 +5,10 @@ services:
       dockerfile: Dockerfile
     image: shitdealer-lab:latest
     container_name: shitdealer-lab
+    # Bind to loopback by default so the container is only reachable through a
+    # reverse proxy. Set BIND_ADDR=0.0.0.0 to publish it directly.
     ports:
-      - "${PORT:-8080}:8080"
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-8080}:8080"
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -16,6 +18,14 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    ipc: private
+    pids_limit: 100
+    mem_limit: 128m
+    cpus: "0.50"
+    ulimits:
+      nofile:
+        soft: 1024
+        hard: 1024
     logging:
       driver: json-file
       options:
