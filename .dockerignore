@@ -15,9 +15,9 @@ dist
 .env.*
 *.log
 
-# Files that are not needed at build time.
+# Files that are not needed at build time. SECURITY.md is intentionally kept:
+# the Vite build copies it to dist/SECURITY.md for the security.txt Policy URL.
 shitdealer-lab-steel-blue-v2.html
 README.md
-SECURITY.md
 Dockerfile
 docker-compose.yml
